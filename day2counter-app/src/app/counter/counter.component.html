@@ -1,0 +1,23 @@
+<!-- <div class="counter-container">
+  <h2>Counter: {{ counter }}</h2>
+  <button (click)="increment()">Increment</button>
+  <button (click)="decrement()">Decrement</button>
+
+  <div [ngSwitch]="getCounterStatus()">
+    <p *ngSwitchCase="'positive'">Counter is positive</p>
+    <p *ngSwitchCase="'neutral'">Counter is neutral</p>
+    <p *ngSwitchCase="'negative'">Counter is negative</p>
+  </div>
+</div> -->
+
+<div class="counter-container">
+  <h2>Counter: {{ counter }}</h2>
+  <button (click)="increment()">Increment</button>
+  <button (click)="decrement()">Decrement</button>
+  <!-- Alternative using ngIf -->
+  <div>
+    <p *ngIf="counter > 0" [ngClass]="'positive'">Counter is positive</p>
+    <p *ngIf="counter === 0"[ngClass]="'neutral'">Counter is neutral</p>
+    <p *ngIf="counter < 0" [ngClass]="'negative'">Counter is negative</p>
+  </div>
+</div>
